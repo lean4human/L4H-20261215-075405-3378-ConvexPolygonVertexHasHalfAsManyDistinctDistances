@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-075405-3378-ConvexPolygonVertexHasHalfAsManyDistinctDistances",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c49c83c7f5cc9bc324451977f81d83a59cae1612147d1a95e104ab4daa4e70e5",
+      "source": {
+        "revision": "f33930f1478d2a07bc49faa9089c9c4d27383c11",
+        "path": "README.md",
+        "sha256": "485942635f33e219d92d1a21bf080e46e7bfa4872f4a23e2761654637778b990",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "On Some Problems of Elementary and Combinatorial Geometry (1975), §1, printed p. 100, the displayed inequality following “Next I conjectured”. The pinned count is defined on p. 99.",
+        "prior_credit": "Paul Erdős stated the conjecture. E. Altman proved the lower bound for distances across all vertex pairs. Gabriel Nivasch, János Pach, Rom Pinchasi and Shira Zerbib gave a lower bound for the maximum count at a single vertex. The common-circle proof and Paul Lee’s near-circle proof cover the special configurations described in the references."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each vertex $x_i$, let $d_2(x_i)$ be the number of distinct Euclidean distances from $x_i$ to the other vertices. Does every such polygon satisfy $\\max_{1\\le i\\le n} d_2(x_i)\\ge\\lfloor n/2\\rfloor$?",
+          "title": "Erdős’s conjecture on distinct distances from one vertex of a convex polygon (Problem 982)",
+          "value": "The formal statement fixes a sharp target for the maximum number of distance values visible from one vertex. Regular polygons attain exactly the proposed bound."
+        },
+        "zh": {
+          "statement": "对每个顶点 $x_i$，记 $d_2(x_i)$ 为从 $x_i$ 到其余顶点的不同欧氏距离的种数。每个这样的多边形是否都满足 $\\max_{1\\le i\\le n} d_2(x_i)\\ge\\lfloor n/2\\rfloor$？",
+          "title": "埃尔德什关于凸多边形单顶点不同距离数的猜想（第 982 题）",
+          "value": "此命题刻画从单个顶点出发能保证的不同距离数。正多边形的每个顶点恰好达到猜想下界。"
+        }
+      }
+    }
+  }
 }
