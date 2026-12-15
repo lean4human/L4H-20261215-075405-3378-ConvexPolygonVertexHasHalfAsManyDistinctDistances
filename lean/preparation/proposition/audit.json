@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 等于 3 时正常纳入三角形。两个点之间虽可定义距离，文献所称凸多边形从三顶点起。",
+      "clause": "domain-en",
+      "conclusion": "在所有这样的点族中分别寻找见证 i，因此每个多边形可以有自己的见证顶点。",
+      "definitions": "EuclideanSpace ℝ (Fin 2) 是带欧氏度量的实二维空间。Fin n 有 n 个标号，对应原文的 1 至 n。",
+      "dependencies": "Mathlib 的 EuclideanSpace、Fin 和自然数次序提供与冻稿一致的空间、有限指标和点数条件。",
+      "hypotheses": "3 ≤ n 体现非退化多边形至少有三个顶点。后续 Function.Injective p 保证标号数等于实际顶点数。",
+      "nonvacuity": "每个 n≥3 都有正 n 边形可供代入，故这些假设对每个允许的点数都可同时满足。",
+      "quantifiers": "外层任取自然数 n 和 Fin n 标号的平面点族 p，后续假设成立时才需要产生一个符合下界的顶点。",
+      "scope_and_credit": "1975 年第 99 页先在欧氏空间定义不同距离，第 100 页以平面凸多边形为这三条猜想的共同设置。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许非等边和非共圆的凸多边形。边上的附加采样点或凸包内部点会落入其余点的凸包。",
+      "clause": "convexity-en",
+      "conclusion": "有限凸包的极点恰为所给的点，按边界顺序排列即得到源文的凸多边形。顶点计数与标号顺序无关。",
+      "definitions": "Set.range p 是全部顶点，减去单点 {p i} 就得到其余顶点。单射使该操作等价于去掉指标 i。",
+      "dependencies": "convexHull ℝ 表示实系数凸组合。结合单射，极点判据可在任意顶点编号下保持相同含义。",
+      "hypotheses": "每一点均在其余点的凸包之外，刻画全部点都是自身凸包的极点。三点共线时居中的点会违反这个条件。",
+      "nonvacuity": "对任意正 n 边形，每个顶点的径向切线只接触该顶点，因此它在其他顶点凸包之外。",
+      "quantifiers": "凸包条件对每个 i 逐点成立，统一约束整组输入。满足条件后才要求存在一个达到距离下界的 i。",
+      "scope_and_credit": "严格凸位置来自第 100 页的顶点措辞。Nivasch 等论文用恰为凸 n 边形顶点集解释同一条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对等边三角形，每个顶点到其余两个顶点的距离相同，因此集合基数为 1。",
+      "clause": "distance-count-en",
+      "conclusion": "第 99 页的 d₂(xᵢ) 正是固定 xᵢ 的不同距离数。该片段为外层存在式提供同一个计数。",
+      "definitions": "实数集合按距离值去重。ncard 计算该有限集合的基数，两个不同的 j 可以贡献同一个 r。",
+      "dependencies": "Mathlib 的 dist 取 EuclideanSpace 的欧氏距离，Set.ncard 在有限像上等于通常的元素个数。",
+      "hypotheses": "j ≠ i 排除从顶点到自身的零距离。单射保证来自其他顶点的距离都严格为正。",
+      "nonvacuity": "n≥3 时任意 i 均有其他标号 j，故计数集合非空。它是 n−1 个标号的有限像。",
+      "quantifiers": "对固定标号 i，实数 r 属于计数集合当且仅当存在另一个标号 j 使欧氏距离恰为 r。",
+      "scope_and_credit": "第 100 页式 (2) 的论证明确枚举 j≠i，式 (3) 的各距离重数和为 n−1，也确认第 99 页定义排除自身。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2m 与 n=2m+1 时下界都为 m。等边三角形达到 1，正方形达到 2，体现取整与等号。",
+      "clause": "lower-bound-en",
+      "conclusion": "第 100 页的非严格不等式在 Lean 写作 n / 2 ≤ 该基数，刚好达到下界也满足目标。",
+      "definitions": "n 的类型是 ℕ，所以 n / 2 是向下取整的自然数除法。右侧 ncard 也为自然数。",
+      "dependencies": "等价改写只用有限非空集合上最大值可取和自然数除法，不依赖任何文献中的几何证明。",
+      "hypotheses": "见证只依赖一般的严格凸多边形输入。表达式在同一顶点汇总到所有其他顶点的距离。",
+      "nonvacuity": "正 n 边形按较小环步长 1 至 ⌊n/2⌋ 给出严格递增的弦长，故等号在每个允许点数都可达到。",
+      "quantifiers": "n≥3 保证顶点有限且非空，最大值至少为界当且仅当存在一个顶点的计数至少为界。",
+      "scope_and_credit": "Altman 的 E93 对全点对距离并集计数。2013 年 Theorem 1 给同一单顶点对象的较小线性下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin n 从零起标号，译稿从一开始。平移标号保持顶点数、距离及后续的存在性。",
+      "clause": "domain-zh",
+      "conclusion": "中文对每个多边形提问，对应先任取点族再在同一组标号内求见证的量词顺序。",
+      "definitions": "中文的实平面对应 EuclideanSpace ℝ (Fin 2)，自然数 n 已覆盖满足 n≥3 的所有整数。",
+      "dependencies": "以实二维欧氏空间作为点类型后，距离来自其标准度量，点数与指标来自自然数和 Fin。",
+      "hypotheses": "点数的下界排除退化的两点与一点配置，单射随后落实中文假设中的两两不同。",
+      "nonvacuity": "三角形以及任意 n≥3 的正多边形提供相应点数的合法实平面实例。",
+      "quantifiers": "设任意整数 n≥3 后取任意 n 个带标号的平面点，Lean 在所有输入满足假设时要求单顶点见证。",
+      "scope_and_credit": "第 99 页指定两两不同的欧氏点，第 100 页限定这些点为一个平面凸多边形的顶点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "仅禁止三点共线仍可能让点落在其他点的内部。这里的凸包条件也排除了这种配置。",
+      "clause": "convexity-zh",
+      "conclusion": "极点沿有限凸包的边界连接后构成所述多边形的全部顶点，存在性对任意重新编号保持不变。",
+      "definitions": "单射给出 n 个不同点，点集删去当前顶点后的凸包正是中文所说其余各点的凸包。",
+      "dependencies": "实凸包包含所有有限凸组合。外部条件逐点判断，与形式化中是否提供顶点循环顺序无关。",
+      "hypotheses": "要求所有点都是极点能排除任意一组中的边线中间点或内点，也排除三点共线。",
+      "nonvacuity": "一般位置的三角形满足极点条件。正多边形的每个顶点还可由各自的支撑直线分离。",
+      "quantifiers": "中文的“每个 xᵢ”对应对所有 i 的凸包假设，随后原猜想只要求其中某个 i 达到规定下界。",
+      "scope_and_credit": "中文用凸包外说明 1975 年原文的顶点含义。后续共圆与近圆证明各自另有几何条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "标号可以产生重复距离。正五边形每个顶点对应四个其他标号，却只有两种弦长。",
+      "clause": "distance-count-zh",
+      "conclusion": "给定合法顶点，Lean 的距离集合逐值等于译稿的 d₂(xᵢ) 所数的集合。",
+      "definitions": "欧氏距离用 dist，实数集合的基数用 ncard，距离值相同的标号合在同一个元素里。",
+      "dependencies": "该计数使用 Mathlib 的有限集合基数语义，欧氏距离由目标选择的二维实空间给定。",
+      "hypotheses": "排除 j=i 使计数来自其余顶点。两两不同又排除了由不同标号指向同一点的情况。",
+      "nonvacuity": "至少三个顶点保证有正距离可数。有限标号去掉 i 后的像最多有 n−1 个距离值。",
+      "quantifiers": "先固定 i 再在集合条件里量化其他 j，最后对所得的不同实数值计数，符合中文句子的顺序。",
+      "scope_and_credit": "译稿保留原文下标 2，第 100 页同节推导中的 j≠i 和重数和为 n−1 明确了计数范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 时下界为 1，n=5 时为 2。用上取整会错误排除等边三角形和正五边形。",
+      "clause": "lower-bound-zh",
+      "conclusion": "关系符 ≥ 与 Lean 中把 n / 2 放在 ≤ 左边一致。否定目标对应某个合法多边形的每个顶点都低于该界。",
+      "definitions": "地板取整 ⌊n/2⌋ 与自然数除法 n / 2 逐个点数相等，比较的是整数距离种数。",
+      "dependencies": "这里仅将有限最大值改写为存在量词。共圆与近圆证明能在其各自的条件下产生见证。",
+      "hypotheses": "中文的“这样的多边形”承接严格凸位置和 n≥3，Lean 的三项输入假设正限定同一对象。",
+      "nonvacuity": "正多边形对每个顶点都恰有 ⌊n/2⌋ 个不同弦长，因此该下界既有实例也有尖锐性见证。",
+      "quantifiers": "对有限非空的顶点集，最大计数可取。取得最大值的顶点可作 Lean 的见证，任一合格见证也给出最大值下界。",
+      "scope_and_credit": "E97 的三点版本要求某顶点的每个距离重数至多为二。该重数条件可推出所需计数，Danzer 的反例针对前者。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ebe1b1e19ef3e1e83801a65174343d76e97404fc1d9cf2f5fa984630e8efebb",
+  "repository": "lean4human/L4H-20261215-075405-3378-ConvexPolygonVertexHasHalfAsManyDistinctDistances",
+  "reviewer_operation": "site-review-D3JKsZvQt1sBzpUI5y-DTMpzI2ybTOd28P-p87nQqfw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 99 页先定义 d₂，第 100 页独立陈列第二条猜想并确认该版尚无答案。同页随后用 j≠i 及重数总和 n−1 确认排除自身。有限点集的极点条件落实原文凸多边形顶点，有限非空最大值改写为存在见证，自然数除法落实地板。对冻结命题给出全称证明即可回答肯定方向，给出一个满足域和严格凸性但每个顶点都低于该界的多边形即可回答否定方向。Altman 的并集下界、Danzer 的重数反例、一般凸位置下的较小线性下界和两份圆形特例都按实际范围归功。",
+  "source_digest": "a1a161d206806698bf58a17ce500526a5d885b6e48bef24cb23ca7805aac5b60",
+  "target_id": "proposition"
+}
