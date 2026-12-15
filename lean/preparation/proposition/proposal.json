@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ be an integer. The points $x_1,\\ldots,x_n$",
+      "id": "domain-en",
+      "lean_fragment": "let Plane := EuclideanSpace ℝ (Fin 2)\n∀ (n : ℕ) (p : Fin n → Plane),\n  3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The points $x_1,\\ldots,x_n$ are pairwise distinct in $\\mathbb{R}^2$ and are the vertices of a convex polygon. Each $x_i$ lies outside the convex hull of the other points.",
+      "id": "convexity-en",
+      "lean_fragment": "  Function.Injective p →\n  (∀ i : Fin n, p i ∉ convexHull ℝ (Set.range p \\ {p i})) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each vertex $x_i$, let $d_2(x_i)$ be the number of distinct Euclidean distances from $x_i$ to the other vertices.",
+      "id": "distance-count-en",
+      "lean_fragment": "({r : ℝ | ∃ j : Fin n, j ≠ i ∧ r = dist (p i) (p j)} : Set ℝ).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such polygon satisfy $\\max_{1\\le i\\le n} d_2(x_i)\\ge\\lfloor n/2\\rfloor$?",
+      "id": "lower-bound-en",
+      "lean_fragment": "  ∃ i : Fin n,\n    n / 2 ≤ ({r : ℝ | ∃ j : Fin n, j ≠ i ∧ r = dist (p i) (p j)} : Set ℝ).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $n\\ge 3$ 为整数。平面 $\\mathbb{R}^2$ 中的点 $x_1,\\ldots,x_n$",
+      "id": "domain-zh",
+      "lean_fragment": "let Plane := EuclideanSpace ℝ (Fin 2)\n∀ (n : ℕ) (p : Fin n → Plane),\n  3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "平面 $\\mathbb{R}^2$ 中的点 $x_1,\\ldots,x_n$ 两两不同，且构成一个凸多边形的全部顶点。每个 $x_i$ 都在其余各点的凸包之外。",
+      "id": "convexity-zh",
+      "lean_fragment": "  Function.Injective p →\n  (∀ i : Fin n, p i ∉ convexHull ℝ (Set.range p \\ {p i})) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个顶点 $x_i$，记 $d_2(x_i)$ 为从 $x_i$ 到其余顶点的不同欧氏距离的种数。",
+      "id": "distance-count-zh",
+      "lean_fragment": "({r : ℝ | ∃ j : Fin n, j ≠ i ∧ r = dist (p i) (p j)} : Set ℝ).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个这样的多边形是否都满足 $\\max_{1\\le i\\le n} d_2(x_i)\\ge\\lfloor n/2\\rfloor$？",
+      "id": "lower-bound-zh",
+      "lean_fragment": "  ∃ i : Fin n,\n    n / 2 ≤ ({r : ℝ | ∃ j : Fin n, j ≠ i ∧ r = dist (p i) (p j)} : Set ℝ).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-afc100684855255b5a24a6f427811a09603c6697",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the 1975 conjecture as a proposition about injective vertex families in the Euclidean plane, with every vertex outside the convex hull of the others. It counts the distinct distances from a single vertex and allows a proof or a counterexample to settle the stated bound.",
+      "credit": "Paul Erdős stated the pinned conjecture explicitly in his 1975 paper. Altman proved the bound across all vertex pairs. Nivasch, Pach, Pinchasi and Zerbib improved the general pinned lower bound. The cited common-circle proof and Paul Lee’s near-circle proof establish the bound for their respective configurations.",
+      "motivation": "At a vertex of a regular polygon, the number of distinct chord lengths is half the number of vertices, rounded down. Erdős asked whether some vertex of every convex polygon reaches that bound.",
+      "statement": "For each vertex $x_i$, let $d_2(x_i)$ be the number of distinct Euclidean distances from $x_i$ to the other vertices. Does every such polygon satisfy $\\max_{1\\le i\\le n} d_2(x_i)\\ge\\lfloor n/2\\rfloor$?",
+      "title": "Erdős’s conjecture on distinct distances from one vertex of a convex polygon (Problem 982)"
+    },
+    "zh": {
+      "contribution": "冻结目标把严格凸位置写成每点都在其余各点的凸包之外，对实欧氏平面上的不同点组取一个顶点，计数它到其他顶点的不同距离。完整证明或合法反例都能回答原问。",
+      "credit": "保罗·埃尔德什于 1975 年明确陈述该单顶点猜想。Altman 证明全体顶点对的下界。Nivasch、Pach、Pinchasi 和 Zerbib 提高了一般单顶点下界。所引共圆证明和 Paul Lee 的近圆证明各自给出相应构形的下界。",
+      "motivation": "正多边形每个顶点的不同弦长数等于总顶点数的一半向下取整。埃尔德什问任意凸多边形是否都有一个顶点达到这个下界。",
+      "statement": "对每个顶点 $x_i$，记 $d_2(x_i)$ 为从 $x_i$ 到其余顶点的不同欧氏距离的种数。每个这样的多边形是否都满足 $\\max_{1\\le i\\le n} d_2(x_i)\\ge\\lfloor n/2\\rfloor$？",
+      "title": "埃尔德什关于凸多边形单顶点不同距离数的猜想（第 982 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-075405-3378-ConvexPolygonVertexHasHalfAsManyDistinctDistances",
+  "review_scope": {
+    "boundary_cases": "三角形的界为 1，五边形的界为 2。等号允许，奇数的自然数除法向下取整，共线中间点不能作为顶点。",
+    "correspondence": {
+      "conclusion": "存在 i 看到至少 n / 2 种距离。n / 2 为自然数下取整，有限非空顶点集使这个存在式等价于原文最大值下界。",
+      "correspondence": "英中题面和假设给出同一量词、距离集合、域、凸性与非严格下界。两种语言的公式分别通过指定 KaTeX 解析，审核坐标固定本次检查的源码。",
+      "definitions": "d₂ 是从固定顶点到其他顶点的不同欧氏距离数。Lean 以可由某个 j≠i 产生的实距离值集合的 ncard 表达。",
+      "hypotheses": "n≥3，Fin n 标号的实二维欧氏点两两不同，且每一点在其余点的凸包之外。有限点集的极点条件等价于恰为非退化凸多边形的顶点集。",
+      "reviewer": "site-review-D3JKsZvQt1sBzpUI5y-DTMpzI2ybTOd28P-p87nQqfw",
+      "scope": "本题完整保留一般严格凸多边形上的单顶点猜想。1975 年前后相邻的 E93 和 E97 各有自己的结论，共圆和近圆结果在其额外条件下给出每个顶点的下界。",
+      "source_statement": "Paul Erdős 1975 年论文第 1 节印刷第 100 页第二条凸多边形猜想，取第 99 页定义的 d₂，对所有顶点取最大值，要求至少为 ⌊n/2⌋。"
+    },
+    "dependencies": "目标仅直接导入 Mathlib 并使用有限指标、标准欧氏距离、实凸包和集合基数。独立来源审核核对数学对应，题仓 CI 负责 Lean 验收。",
+    "domains": "自然数 n≥3，有限顶点指标 Fin n，点空间 EuclideanSpace ℝ (Fin 2)，距离是实数而计数是自然数。",
+    "nonvacuity": "每个 n≥3 都有正 n 边形作为合法配置，正多边形上每个固定顶点的弦长按较小环步长严格递增，恰有 ⌊n/2⌋ 种。",
+    "preparer": "site-publication-afc100684855255b5a24a6f427811a09603c6697",
+    "reviewer": "site-review-D3JKsZvQt1sBzpUI5y-DTMpzI2ybTOd28P-p87nQqfw",
+    "source_sha256": "a1a161d206806698bf58a17ce500526a5d885b6e48bef24cb23ca7805aac5b60",
+    "target_digest": "c49c83c7f5cc9bc324451977f81d83a59cae1612147d1a95e104ab4daa4e70e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "On Some Problems of Elementary and Combinatorial Geometry (1975), §1, printed p. 100, the displayed inequality following “Next I conjectured”. The pinned count is defined on p. 99.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated the conjecture. E. Altman proved the lower bound for distances across all vertex pairs. Gabriel Nivasch, János Pach, Rom Pinchasi and Shira Zerbib gave a lower bound for the maximum count at a single vertex. The common-circle proof and Paul Lee’s near-circle proof cover the special configurations described in the references.",
+    "revision": "afc100684855255b5a24a6f427811a09603c6697",
+    "sha256": "a1a161d206806698bf58a17ce500526a5d885b6e48bef24cb23ca7805aac5b60"
+  },
+  "source_digest": "a1a161d206806698bf58a17ce500526a5d885b6e48bef24cb23ca7805aac5b60",
+  "sources": {
+    "README.md": {
+      "sha256": "a1a161d206806698bf58a17ce500526a5d885b6e48bef24cb23ca7805aac5b60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet Plane := EuclideanSpace ℝ (Fin 2)\n∀ (n : ℕ) (p : Fin n → Plane),\n  3 ≤ n →\n  Function.Injective p →\n  (∀ i : Fin n, p i ∉ convexHull ℝ (Set.range p \\ {p i})) →\n  ∃ i : Fin n,\n    n / 2 ≤ ({r : ℝ | ∃ j : Fin n, j ≠ i ∧ r = dist (p i) (p j)} : Set ℝ).ncard\n)\n",
+    "state": "preparing",
+    "target_digest": "c49c83c7f5cc9bc324451977f81d83a59cae1612147d1a95e104ab4daa4e70e5"
+  },
+  "target_id": "proposition"
+}
